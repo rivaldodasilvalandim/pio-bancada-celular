@@ -1,0 +1,19 @@
+{
+  "name": "pio-bancada-celular",
+  "version": "1.0.0",
+  "description": "Pio-Bancada Celular — sistema de ordens de serviço. Criado por Rivaldo Landim.",
+  "main": "server.js",
+  "license": "MIT",
+  "author": "Rivaldo Landim",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "PORT=8080 DATA_DIR=./data node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "telegram": "2.26.22",
+    "qrcode-generator": "1.4.4"
+  }
+}
