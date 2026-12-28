@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pio-Bancada Celular - Ordens de Serviço</title>
+<meta name="theme-color" content="#0b3d91">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261225-1825">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=20261225-1825">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261225-1825">
+<script>
+(function(){try{var pref=localStorage.getItem('landimColorMode')||'sistema';var dark=pref==='escuro'||(pref!=='claro'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.colorMode=pref;document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.style.colorScheme=dark?'dark':'light';try{var b=JSON.parse(localStorage.getItem('pioBrand')||'null');if(b){if(b.name){document.title=b.name+' - Ordens de Serviço';var h=document.querySelector('.splash-title');if(h)h.textContent=b.name;}if(b.logo){var im=document.querySelector('.splash-logo');if(im)im.src=b.logo;}}}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#000000':'#0b3d91');}catch(e){}})();
+</script>
+<style>
+/* ===== Splash de abertura Pio-Bancada Celular (crítica, também inline no index) ===== */
+html{background:#eaf4ff}html[data-theme="dark"]{background:#000}
+.boot-loading.splash{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;padding:32px 24px calc(28px + env(safe-area-inset-bottom));overflow:hidden;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#0b2f63;background:radial-gradient(720px 460px at 50% 18%,rgba(255,255,255,.95),rgba(255,255,255,0) 62%),linear-gradient(165deg,#f4faff 0%,#dcefff 48%,#b9dcff 100%)}
+html[data-theme="dark"] .boot-loading.splash{color:#fff;background:radial-gradient(720px 460px at 50% 18%,rgba(11,111,214,.34),rgba(0,0,0,0) 64%),linear-gradient(165deg,#02070f 0%,#000 55%,#03101f 100%)}
+.splash-circuits{position:absolute;inset:0;width:100%;height:100%;opacity:.34;pointer-events:none}
+.splash-circuits path{fill:none;stroke:#0b6fd6;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.splash-circuits circle{fill:#19c2e6}
+html[data-theme="dark"] .splash-circuits{opacity:.55}html[data-theme="dark"] .splash-circuits path{stroke:#1597e5;filter:drop-shadow(0 0 5px rgba(25,194,230,.75))}
+.splash-main{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;max-width:560px}
+.splash-logo-ring{position:relative;width:148px;height:148px;border-radius:28%;display:grid;place-items:center;background:rgba(255,255,255,.58);box-shadow:0 0 0 2px rgba(25,194,230,.72),0 0 34px rgba(11,111,214,.42),inset 0 0 24px rgba(25,194,230,.22);animation:splashPulse 2.2s ease-in-out infinite}
+html[data-theme="dark"] .splash-logo-ring{background:rgba(2,18,36,.72);box-shadow:0 0 0 2px rgba(25,194,230,.9),0 0 42px rgba(25,194,230,.55),inset 0 0 26px rgba(25,194,230,.28)}
+.splash-logo{width:126px;height:126px;border-radius:24%;object-fit:cover;display:block;animation:pioLogoIn .7s ease both,pioLogoFloat 3.2s ease-in-out .7s infinite}@keyframes pioLogoIn{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes pioLogoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes pioLogoGlow{0%,100%{filter:drop-shadow(0 0 6px rgba(25,194,230,.45))}50%{filter:drop-shadow(0 0 20px rgba(25,194,230,.95))}}
+.splash-robot{position:absolute;right:-18px;bottom:2px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#0b6fd6;background:#fff;box-shadow:0 8px 22px rgba(6,42,107,.22)}
+html[data-theme="dark"] .splash-robot{color:#7ddcff;background:#041426;box-shadow:0 0 0 1px rgba(25,194,230,.45),0 8px 22px rgba(0,0,0,.5)}
+.splash-title{margin:26px 0 6px;font-size:clamp(34px,8vw,52px);line-height:1.05;font-weight:900;letter-spacing:-.035em;color:#073763}
+html[data-theme="dark"] .splash-title{color:#fff}
+.splash-slogan{margin:0;font-size:clamp(16px,4vw,20px);color:#38618f}
+html[data-theme="dark"] .splash-slogan{color:#b9d7f2}
+.splash-progress{width:min(300px,72vw);height:6px;margin:34px 0 14px;border-radius:999px;overflow:hidden;background:rgba(11,111,214,.18)}
+html[data-theme="dark"] .splash-progress{background:rgba(25,194,230,.2)}
+.splash-progress>i{display:block;width:42%;height:100%;border-radius:999px;background:linear-gradient(90deg,#0b6fd6,#19c2e6);animation:splashBar 1.25s ease-in-out infinite}
+.splash-status{font-size:15px;color:#52769c;max-width:360px}
+html[data-theme="dark"] .splash-status{color:#9fc6e8}
+.splash-retry{display:none;margin-top:18px;border:0;border-radius:999px;padding:13px 24px;font:inherit;font-weight:800;background:linear-gradient(90deg,#0b6fd6,#19c2e6);color:#fff;cursor:pointer;box-shadow:0 10px 24px rgba(11,111,214,.3)}
+.splash.is-error .splash-progress{display:none}.splash.is-error .splash-retry{display:inline-block}
+.splash-foot{position:relative;z-index:1;margin-top:auto;padding-top:42px;font-size:13px;color:#6b87a6}
+html[data-theme="dark"] .splash-foot{color:#7fa6c9}
+@keyframes splashBar{0%{transform:translateX(-110%)}55%{transform:translateX(85%)}100%{transform:translateX(245%)}}
+@keyframes splashPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@media(max-width:520px){.splash-logo-ring{width:132px;height:132px}.splash-logo{width:112px;height:112px}.splash-robot{right:-12px;width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.splash-logo-ring,.splash-progress>i{animation:none}.splash-progress>i{width:100%}}
+
+/* ===== Logo oficial engrenagens: splash/login ===== */
+.brand-logo{background:transparent!important;box-shadow:none;object-fit:contain}
+.splash-logo{background:transparent;object-fit:contain}
+.pio-gears{position:absolute;inset:-26px;pointer-events:none;z-index:0}
+.pio-gear{position:absolute;color:#0b6fd6;opacity:.55;animation:pioGearSpin 7s linear infinite}
+.pio-gear.g2{right:-8px;top:6px;width:44px;color:#19c2e6;animation-duration:5s;animation-direction:reverse}
+.pio-gear.g1{left:-10px;top:-14px;width:62px}
+.pio-gear.g3{right:2px;bottom:-16px;width:52px;animation-duration:9s}
+@keyframes pioGearSpin{to{transform:rotate(360deg)}}
+.splash-logo-ring,.login2-logo{position:relative;overflow:visible}
+.login2-logo .pio-gears{inset:-18px}
+@media(prefers-reduced-motion:reduce){.pio-gear{animation:none}}
+@media print{.pio-gears{display:none}}
+</style>
+<link rel="stylesheet" href="/style.css?v=edicao-1.0.0">
+</head>
+<body>
+<div id="app"><div class="boot-loading splash" role="status" aria-live="polite"><svg class="splash-circuits" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 120h210l55 55h150M-20 560h240l60-60h170M1020 105H800l-55 55H590M1020 585H770l-60-60H535M90 720V520l70-70M910 720V505l-70-70M120-20v150l65 65M880-20v140l-65 65"/><circle cx="415" cy="175" r="6"/><circle cx="450" cy="500" r="6"/><circle cx="590" cy="160" r="6"/><circle cx="535" cy="525" r="6"/><circle cx="160" cy="450" r="6"/><circle cx="840" cy="435" r="6"/><circle cx="185" cy="195" r="6"/><circle cx="815" cy="185" r="6"/></svg><div class="splash-main"><div class="splash-logo-ring"><span class="pio-gears" aria-hidden="true"><svg class="pio-gear g1" viewBox="0 0 100 100"><path fill="currentColor" d="M42 6h16l3 12 11-6 11 11-6 11 12 3v16l-12 3 6 11-11 11-11-6-3 12H42l-3-12-11 6-11-11 6-11-12-3V37l12-3-6-11 11-11 11 6z"/><circle cx="50" cy="50" r="14" fill="#fff"/></svg><svg class="pio-gear g2" viewBox="0 0 100 100"><path fill="currentColor" d="M42 6h16l3 12 11-6 11 11-6 11 12 3v16l-12 3 6 11-11 11-11-6-3 12H42l-3-12-11 6-11-11 6-11-12-3V37l12-3-6-11 11-11 11 6z"/><circle cx="50" cy="50" r="14" fill="#fff"/></svg><svg class="pio-gear g3" viewBox="0 0 100 100"><path fill="currentColor" d="M42 6h16l3 12 11-6 11 11-6 11 12 3v16l-12 3 6 11-11 11-11-6-3 12H42l-3-12-11 6-11-11 6-11-12-3V37l12-3-6-11 11-11 11 6z"/><circle cx="50" cy="50" r="14" fill="#fff"/></svg></span><img class="splash-logo" src="/logo.png" alt="Pio-Bancada Celular" width="126" height="126"><span class="splash-robot" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5v3"/><circle cx="12" cy="2.5" r="1.1" fill="currentColor" stroke="none"/><rect x="4" y="6" width="16" height="12" rx="3.5"/><circle cx="9" cy="11.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="11.5" r="1.15" fill="currentColor" stroke="none"/><path d="M9.5 15.2c.7.6 1.6.9 2.5.9s1.8-.3 2.5-.9"/><path d="M2.8 11v3M21.2 11v3"/></svg></span></div><h1 class="splash-title">Pio-Bancada Celular</h1><p class="splash-slogan">Sua bancada de celulares, na palma da mão</p><div class="splash-progress" aria-hidden="true"><i></i></div><span class="splash-status">Carregando seus dados...</span><button type="button" class="splash-retry" onclick="location.reload()">🔄 Tentar de novo</button></div><div class="splash-foot">Criado por Rivaldo Landim</div></div></div>
+<div id="modal"></div>
+<div id="ia-modal"></div>
+<div id="print-area"></div>
+<script>
+try{var b=JSON.parse(localStorage.getItem('pioBrand')||'null');if(b){if(b.name){document.title=b.name+' - Ordens de Serviço';var h=document.querySelector('.splash-title');if(h)h.textContent=b.name;}if(b.logo){var im=document.querySelector('.splash-logo');if(im)im.src=b.logo;}}}catch(e){}
+setTimeout(function () {
+  var splash = document.querySelector('#app .boot-loading.splash');
+  if (splash && !window.__landimBooted) {
+    splash.classList.add('is-error');
+    var st = splash.querySelector('.splash-status');
+    if (st) st.textContent = 'Está demorando para abrir. Confira a internet e toque em tentar de novo.';
+  }
+}, 20000);
+</script>
+<script src="/app.js?v=edicao-1.0.0" onerror="var s=document.querySelector('#app .splash');if(s){s.classList.add('is-error');var t=s.querySelector('.splash-status');if(t)t.textContent='Não consegui carregar o sistema.';}"></script>
+</body>
+</html>
