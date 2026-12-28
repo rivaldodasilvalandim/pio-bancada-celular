@@ -14,6 +14,16 @@ Na página **Releases** deste repositório, baixe a versão mais recente:
 
 ## Imagens
 
+![Pio-Bancada Celular detalhado claro](docs/screenshots/celular-detalhada-principal-claro.png)
+
+![Pio-Bancada Celular detalhado escuro](docs/screenshots/celular-detalhada-principal-escuro.png)
+
+![Checklist do celular claro](docs/screenshots/celular-detalhada-os-claro.png)
+
+![Dados do aparelho escuro](docs/screenshots/celular-detalhada-os-escuro.png)
+
+### Capturas simples
+
 | Painel claro | Ordem de serviço escura |
 |---|---|
 | ![Painel claro](docs/screenshots/celular-pc-claro.png) | ![OS escura](docs/screenshots/celular-pc-os-escuro.png) |
